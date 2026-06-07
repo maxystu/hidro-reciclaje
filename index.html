@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidro-Reciclaje Urbano | Proyecto Técnico</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e3a8a;
+            --accent: #0ea5e9;
+            --bg-light: #f8fafc;
+            --text-main: #334155;
+            --white: #ffffff;
+            --alert-bg: #fee2e2;
+            --alert-border: #ef4444;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', System-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero Header Modernizado */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 7rem 1rem 6rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), #38bdf8, var(--accent));
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header p {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Layout Grid de dos columnas */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 900px) {
+            .main-layout {
+                grid-template-columns: 2.4fr 1fr;
+            }
+        }
+
+        /* Tarjetas con Efecto de Entrada Dinámico */
+        .card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .card.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.9rem;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* Alerta Estilo Tucumán */
+        .alerta-provincial {
+            background-color: var(--alert-bg);
+            border-left: 6px solid var(--alert-border);
+            padding: 1.75rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .alerta-provincial h3 {
+            color: #991b1b;
+            margin-top: 0;
+        }
+
+        /* Timeline del Filtro */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 3px dashed #cbd5e1;
+            margin: 2rem 0;
+        }
+
+        .step {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            left: -2.45rem;
+            top: 0.25rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--secondary);
+        }
+
+        /* Listas Modernas */
+        ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        ul li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 2rem;
+            font-size: 1.05rem;
+        }
+
+        ul li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        /* Tablas de Presupuesto */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e3e5;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* FAQ Estilizado */
+        .faq-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .faq-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Sidebar Fija Dinámica */
+        .sidebar-box {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .sidebar-box.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .sidebar-box.dark {
+            background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            border: none;
+        }
+
+        .sidebar-box.dark h2 { color: var(--white); }
+        .sidebar-box.dark h2::after { background-color: var(--accent); }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item:last-child { border-bottom: none; }
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 1rem;
+            margin-top: 5rem;
+            font-size: 0.95rem;
+            border-top: 4px solid var(--accent);
+        }
+
+        footer strong { color: var(--accent); }
+
+        /* Keyframes */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Hidro-Reciclaje Urbano</h1>
+        <p>Investigación, desarrollo y escalabilidad de sistemas descentralizados de clarificación hídrica</p>
+    </header>
+
+    <div class="container">
+        <div class="main-layout">
+            
+            <main>
+                
+                <section class="card">
+                    <h2>1. ¿En qué consta el proyecto?</h2>
+                    <p>Este proyecto se enfoca en el desarrollo experimental de un **mini-reactor de filtración vertical por gravedad acoplado a un circuito de recirculación automatizado**. La meta central es demostrar que es factible tratar aguas con cargas críticas de sedimentos utilizando principios de filtración física secuencial, prescindiendo por completo de polímeros o floculantes químicos comerciales.</p>
+                    <p>Mediante la incorporación de una pequeña bomba hidráulica alimentada por corriente continua, el sistema simula el comportamiento de una planta de tratamiento real en circuito cerrado. Esto permite evaluar cómo el paso repetido del recurso a través de un medio poroso mejora drásticamente la calidad óptica del agua en un tiempo reducido.</p>
+                </section>
+
+                <section class="card">
+                    <h2>2. Diagnóstico de la Situación Hídrica Provincial</h2>
+                    <div class="alerta-provincial">
+                        <h3>El impacto del colapso estival en Tucumán</h3>
+                        <p>En nuestra provincia, las temporadas estivales traen consigo tormentas intensas de corta duración que golpean de lleno las cuencas de los ríos de montaña. La escorrentía superficial arrastra toneladas de lodo, arcillas coloidales y residuos orgánicos, disparando la turbidez del agua cruda a niveles que las plantas potabilizadoras centrales no pueden procesar de inmediato de manera eficiente. Esto deriva en cortes prolongados en el suministro o en agua de red que llega con un tinte marrón a las canillas de los hogares.</p>
+                    </div>
+                    <p>Frente a este escenario recurrente, depender de una infraestructura centralizada genera un marco de alta vulnerabilidad social. El desarrollo de tecnologías de mitigación descentralizadas y de bajo costo en el ámbito residencial provee a los ciudadanos de una alternativa para auto-gestionar un recurso apto para actividades domésticas de primera necesidad (higiene, limpieza, descargas e irrigación) durante los picos de crisis.</p>
+                </section>
+
+                <section class="card">
+                    <h2>3. Metodología de Desarrollo del Prototipo</h2>
+                    <p>La construcción del sistema se dividió en tres fases técnicas fundamentales ejecutadas secuencialmente:</p>
+                    <h3>Fase A: Selección y Clasificación Granulométrica</h3>
+                    <p>Se recolectaron sustratos locales (arenas y piedras) que fueron sometidos a un lavado exhaustivo previo para eliminar impurezas preexistentes. Los materiales se clasificaron visual y físicamente en tres categorías: gruesos (2-4 cm), medios (0.5-1 cm) y finos (menores a 1 mm).</p>
+                    <h3>Fase B: Ensamblaje del Reactor y Circuito Hidráulico</h3>
+                    <p>Utilizando un contenedor de polímero PET reciclado como cuerpo del reactor, se dispusieron las capas de forma estrictamente decreciente. Paralelamente, se instaló el motor sumergible en el depósito de captación inferior, conectando mangueras de silicona transparente para guiar el flujo hacia la parte superior del filtro.</p>
+                    <h3>Fase C: Calibración y Pruebas de Carga</h3>
+                    <p>Se preparó una solución de agua con alta concentración de tierra arcillosa para simular el lodo de crecida. Se encendió el sistema a voltajes controlados para medir el tiempo óptimo de aclarado y evitar la saturación por exceso de caudal.</p>
+                </section>
+
+                <section class="card">
+                    <h2>4. Dinámica Hidrodinámica del Filtro</h2>
+                    <p>El agua turbia ingresa por la parte superior por impulsión y desciende cruzando cuatro frentes de retención física:</p>
+                    <div class="timeline">
+                        <div class="step">
+                            <h3>1. Tamizado Macroscópico (Capa de Bloques)</h3>
+                            <p>Retiene fragmentos vegetales, hojas, insectos y partículas de gran tamaño suspendidas en el agua gruesa.</p>
+                        </div>
+                        <div class="step">
+                            <h3>2. Transición Mesoscópica (Capa de Grava)</h3>
+                            <p>Genera una pérdida de carga que desacelera el agua, atrapando arenas gruesas y detritos medianos por confinamiento.</p>
+                        </div>
+                        <div class="step">
+                            <h3>3. Absorción Micro-Mecánica (Arena Fina Compacta)</h3>
+                            <p>Funciona como la barrera crítica. Los espacios mínimos entre los granos retienen mecánicamente el limo y las arcillas finas en suspensión que provocan la turbidez marrón.</p>
+                        </div>
+                        <div class="step">
+                            <h3>4. Pulido Óptico Estructurado (Algodón Compreso)</h3>
+                            <p>La última capa retiene micro-sedimentos fugitivos y evita que los granos de arena fina caigan al depósito limpio, logrando que el agua recupere transparencia.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>5. Análisis de Costos y Viabilidad Económica</h2>
+                    <p>Una de las mayores ventajas del proyecto es su accesibilidad económica en comparación con los sistemas de filtración industrial o cartuchos comerciales de carbón activado:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Componente / Material</th>
+                                <th>Origen / Obtención</th>
+                                <th>Costo Estimado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cuerpo del Reactor (Botella PET)</td>
+                                <td>Reciclaje Urbano</td>
+                                <td>$0</td>
+                            </tr>
+                            <tr>
+                                <td>Medios Filtrantes (Piedra, Grava, Arena)</td>
+                                <td>Recolección Natural Regional</td>
+                                <td>$0</td>
+                            </tr>
+                            <tr>
+                                <td>Bomba de Agua DC Sumergible</td>
+                                <td>Adquisición Electrónica Básica</td>
+                                <td>Bajo Costo</td>
+                            </tr>
+                            <tr>
+                                <td>Conductos y Mangueras de Silicona</td>
+                                <td>Reciclaje / Taller Doméstico</td>
+                                <td>$0</td>
+                            </tr>
+                            <tr style="font-weight: bold; background-color: #f8fafc;">
+                                <td>PROTOTIPO TOTAL</td>
+                                <td>Sustentable e Inversión Mínima</td>
+                                <td>Eficiencia Máxima</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="card">
+                    <h2>6. Matriz de Impacto Integral</h2>
+                    <p>El despliegue de esta tecnología a nivel comunitario genera impactos positivos en tres ejes clave:</p>
+                    <ul>
+                        <li><strong>Impacto Ambiental:</strong> Promueve el reciclaje de plásticos PET de un solo uso y evita el descarte de cartuchos plásticos comerciales no biodegradables.</li>
+                        <li><strong>Impacto Económico Familiar:</strong> Reduce la necesidad de comprar agua embotellada para tareas de limpieza general e higiene durante las emergencias climáticas.</li>
+                        <li><strong>Impacto Tecnológico Local:</strong> Demuestra que con herramientas simples de electrónica básica y recursos naturales se pueden diseñar sistemas hidráulicos funcionales sin depender de tecnología importada.</li>
+                    </ul>
+                </section>
+
+                <section class="card">
+                    <h2>7. Protocolo de Operación y Seguridad Eléctrica</h2>
+                    <p>El diseño del prototipo prioriza la seguridad del operador en entornos húmedos. Al trabajar con agua, se establecieron pautas estrictas para el sistema de bombeo:</p>
+                    <ul>
+                        <li><strong>Aislamiento de Conexiones:</strong> Todos los empalmes eléctricos del motor están sellados herméticamente con tubos termocontraíbles o cinta aisladora de alta resistencia para evitar cortocircuitos al contacto con el líquido.</li>
+                        <li><strong>Alimentación por Bajo Voltaje:</strong> El circuito opera exclusivamente en rangos seguros de corriente continua (9V a 12V), utilizando baterías estándar o transformadores hogareños aislados. Esto garantiza riesgo eléctrico cero para quienes manipulan la maqueta.</li>
+                        <li><strong>Control de Caudal de Entrada:</strong> Se calibra la velocidad del flujo para que coincida con la velocidad de filtrado por gravedad, previniendo desbordes en el reactor superior.</li>
+                    </ul>
+                </section>
+
+                <section class="card">
+                    <h2>8. Proyección Futura y Escalabilidad del Sistema</h2>
+                    <p>Este modelo a pequeña escala es el fundamento para un diseño modular de mayor envergadura. El mismo principio físico de estratificación puede ser replicado utilizando bidones industriales o tanques de polietileno de 200 litros acoplados a sistemas de recolección de agua de lluvia en los techos de las viviendas.</p>
+                    <p>Con una bomba de mayor caudal alimentada por un panel solar pequeño, una vivienda en Tucumán podría contar con un sistema autónomo de filtrado capaz de procesar cientos de litros de agua por día, reduciendo drásticamente el consumo de agua potable de red para usos secundarios.</p>
+                </section>
+
+                <section class="card">
+                    <h2>9. Preguntas Frecuentes del Proyecto (FAQ)</h2>
+                    <div class="faq-item">
+                        <p class="faq-title">¿El agua filtrada sirve para beber?</p>
+                        <p>No de manera directa. El proceso es puramente mecánico y remueve la turbidez y los sedimentos flotantes. Para hacerla potable y segura para el consumo humano, se debe aplicar un método de desinfección biológica posterior, como hervirla o agregar gotas de cloro.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-title">¿Cómo se realiza el mantenimiento del filtro si se llena de lodo?</p>
+                        <p>Cuando el lodo acumulado reduce la velocidad del filtrado, el mantenimiento es sumamente sencillo: se retiran las capas de arena y piedra superior, se lavan con agua limpia para remover el lodo atrapado y se vuelven a colocar en el reactor. No genera residuos plásticos contaminantes.</p>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>10. Conclusión Colectiva</h2>
+                    <p>La realización de este prototipo valida empíricamente que la combinación de materiales reciclables, recursos minerales locales y conceptos básicos de hidrodinámica permite estructurar soluciones reales a problemáticas ambientales severas. Ante los desafíos del cambio climático y los colapsos de infraestructura en nuestra provincia, la innovación descentralizada y la ingeniería de bajo costo se consolidan como el camino óptimo para construir comunidades más autónomas y sustentables.</p>
+                </section>
+
+            </main>
+
+            <aside>
+                
+                <div class="sidebar-box">
+                    <h2>👥 Desarrolladores</h2>
+                    <p style="margin-top: 1rem; font-size: 0.95rem;">Equipo de investigación técnica, modelado hidráulico y diseño web:</p>
+                    <ul style="margin-top: 0.5rem;">
+                        <li><strong>Maxi Rios</strong></li>
+                        <li><strong>Luciano Erazo</strong></li>
+                    </ul>
+                    <p style="font-size: 0.85rem; font-style: italic; color: #64748b; margin-top: 1rem; margin-bottom: 0;">San Miguel de Tucumán, Argentina</p>
+                </div>
+
+                <div class="sidebar-box dark">
+                    <h2>📊 Rendimiento</h2>
+                    <div class="stat-item">
+                        <span class="stat-number">> 90%</span>
+                        <span class="stat-label">Clarificación de Turbidez</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">15 min</span>
+                        <span class="stat-label">Tiempo de Respuesta</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">9V - 12V</span>
+                        <span class="stat-label">Voltaje de Operación</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-box">
+                    <h2>🌱 Impacto Ecológico</h2>
+                    <p style="font-size: 0.95rem; margin-top: 1rem; margin-bottom: 0;">Al utilizar sustratos naturales como arena y grava, el mantenimiento de este filtro es **100% biodegradable**, evitando generar la huella de carbono y el desperdicio plástico asociado a los cartuchos comerciales descartables.</p>
+                </div>
+
+            </aside>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>Proyecto de Innovación, Gestión de Recursos e Ingeniería Sustentable</p>
+        <p>Desarrollado íntegramente por <strong>Maxi Rios & Luciano Erazo</strong></p>
+        <p>© 2026 — San Miguel de Tucumán, Argentina</p>
+    </footer>
+
+    <script>
+        // Lógica de detección de scroll para activar animaciones
+        const animateOnScroll = () => {
+            const cards = document.querySelectorAll('.card');
+            const sidebarBoxes = document.querySelectorAll('.sidebar-box');
+            
+            const observerOptions = {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        observer.unobserve(entry.target); // Detiene la observación una vez animado
+                    }
+                });
+            }, observerOptions);
+
+            cards.forEach(card => observer.observe(card));
+            sidebarBoxes.forEach(box => observer.observe(box));
+        };
+
+        // Iniciar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', animateOnScroll);
+    </script>
+</body>
+</html>
